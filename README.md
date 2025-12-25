@@ -4,9 +4,7 @@
 
 本课程的中文名称设定为 **人工智能系统**，主要讲解支持人工智能的计算机系统设计，对应的英文课程名称为 **System for AI**。本课程中将交替使用以下词汇：**人工智能系统**，**AI-System** 和 **System for AI**。
 
-本课程为[微软人工智能教育与共建社区](https://github.com/microsoft/ai-edu)中规划的人工智能相关教程之一，在[基础教程](https://github.com/microsoft/ai-edu/tree/master/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/)模块下，课程编号和名称为 *A6-人工智能系统*。
-
-欢迎访问[微软人工智能教育与共建社区](https://github.com/microsoft/ai-edu)的[A-基础教程](https://github.com/microsoft/ai-edu/tree/master/%E5%9F%BA%E7%A1%80%E6%95%99%E7%A8%8B/)模块访问更多相关内容。
+> 🆕 **2025 更新**: 新增第 14 章《大语言模型系统》，涵盖 LLM 训练、推理优化、vLLM、SGLang 等前沿内容。实验环境已更新至 PyTorch 2.x + CUDA 12.x。
 
 ## 人工智能系统课程设立背景
 
@@ -40,61 +38,64 @@
 
 第一部分的内容将集中在基础知识，而其他两部分的内容将随着学术界和工业界的技术进步而动态调整。后两部分的内容将以模块化的形式组织，以利于调整或与其他CS的课程（比如编译原理等）相结合，作为高级讲义或者实习项目。
 
-本课程的设计也会借助微软亚洲研究院在人工智能和系统交叉领域的研究成果和经验，其中包括微软及研究院开发的一部分平台和工具。课程也鼓励其他学校和老师根据自己的需求添加和调整更多的高级课题，或者其他的实验。
-
 
 ## 人工智能系统课程大纲
 
 ### [课程部分](./Lectures)
 
 *基础课程*
-||||
-|---|---|---|
+|||||
+|---|---|---|---|
 |课程编号|讲义名称|备注|
 |1|课程介绍|课程概述和系统/AI基础|
 |2|人工智能系统概述|人工智能系统发展历史，神经网络基础，人工智能系统基础|
 |3|深度神经网络计算框架基础|反向传播和自动求导，张量，有向无环图，执行图 <br>论文和系统：PyTorch, TensorFlow|
 |4|矩阵运算与计算机体系结构|矩阵运算，CPU/SIMD, GPGPU, ASIC/TPU <br>论文和系统：Blas, TPU|
 |5|分布式训练算法|数据并行，模型并行，分布式SGD <br>论文和系统：PipeDream|
-|6|分布式训练系统|MPI, parameter servers, all-reduce, RDMA <br>论文和系统: Horovod|
+|6|分布式训练系统|MPI, parameter servers, all-reduce, RDMA <br>论文和系统: Horovod, DeepSpeed, FSDP|
 |7|异构计算集群调度与资源管理系统|集群上运行DNN任务：容器，资源分配，调度 <br>论文和系统：Kubeflow, OpenPAI, Gandiva|
-|8|深度学习推导系统|效率，延迟，吞吐量，部署 <br>论文和系统：TensorRT, TensorFlowLite, ONNX|
-||||
+|8|深度学习推理系统|效率，延迟，吞吐量，部署 <br>论文和系统：TensorRT, TensorFlowLite, ONNX|
+|||||
 
 *高阶课程*
-||||
-|---|---|---|
+|||||
+|---|---|---|---|
 |课程编号|讲义名称|备注|
-|9|计算图的编译与优化|IR，子图模式匹配，矩阵乘和内存优化 <br>论文和系统：XLA, MLIR, TVM, NNFusion|
+|9|计算图的编译与优化|IR，子图模式匹配，矩阵乘和内存优化 <br>论文和系统：XLA, MLIR, TVM, Triton|
 |10|神经网络的压缩与稀疏化优化|模型压缩，稀疏化，剪枝|
-|11|自动机器学习系统|超参调优，神经网络结构搜索（NAS）<br>论文和系统：Hyperband, SMAC, ENAX, AutoKeras, NNI|
-|12|强化学习系统|RL理论，RL系统 <br>论文和系统：AC3, RLlib, AlphaZero|
-|13|安全与隐私|联邦学习，安全，隐私 <br>论文和系统：DeepFake|
-|14|利用人工智能来优化计算机系统|人工智能应用于传统系统问题，人工智能应用于系统算法 <br>论文和系统：流媒体系统, 数据库索引, 系统参数调优, 芯片设计, 预测性资源调度|
-||||
+|11|自动机器学习系统|超参调优，神经网络结构搜索（NAS）<br>论文和系统：Hyperband, SMAC, ENAS, AutoKeras, NNI|
+|12|强化学习系统|RL理论，RL系统 <br>论文和系统：A3C, RLlib, AlphaZero|
+|13|安全与隐私|联邦学习，安全，隐私 <br>论文和系统：DeepFake, 安全对齐|
+|14|🆕 大语言模型系统|LLM训练与推理系统，KV Cache优化，分布式推理 <br>论文和系统：vLLM, SGLang, TensorRT-LLM, DeepSpeed-Inference|
+|15|利用人工智能来优化计算机系统|人工智能应用于传统系统问题，人工智能应用于系统算法 <br>论文和系统：流媒体系统, 数据库索引, 系统参数调优, 芯片设计, 预测性资源调度|
+|||||
 
 
 ### [实验部分](./Labs)
 
 *基础实验*
-||||
-|---|---|---|
+|||||
+|---|---|---|---|
 |实验编号|实验名称|备注|
-|实验 1|框架及工具入门示例|
-|实验 2|定制一个新的张量运算|
-|实验 3|CUDA实现和优化|
-|实验 4|AllReduce的实现或优化|
-|实验 5|配置Container来进行云上训练或推理准备|
-||||
+|实验 1|框架及工具入门示例|PyTorch 2.x, TensorBoard, Profiler|
+|实验 2|定制一个新的张量运算|Python 自定义算子|
+|实验 3|CUDA实现和优化|CUDA 核函数编写|
+|实验 4|AllReduce的实现或优化|分布式通信|
+|实验 5|配置Container来进行云上训练或推理准备|Docker + CUDA 12.x|
+|||||
 
 *高阶实验*
-||||
-|---|---|---|
-|实验 6|学习使用调度管理系统|
-|实验 7|分布式训练任务练习|
-|实验 8|自动机器学习系统练习|
-|实验 9|强化学习系统练习|
-||||
+|||||
+|---|---|---|---|
+|实验编号|实验名称|备注|
+|实验 6|学习使用调度管理系统|OpenPAI, Kubernetes|
+|实验 7|分布式训练任务练习|Horovod, DeepSpeed|
+|实验 8|自动机器学习系统练习|NNI, Optuna|
+|实验 9|强化学习系统练习|RLlib, Gymnasium|
+|🆕 实验 10|LLM 推理系统|vLLM, SGLang 部署与优化|
+|🆕 实验 11|LLM 高效微调|LoRA, QLoRA 实践|
+|🆕 实验 12|LLM 量化部署|GPTQ, AWQ 量化|
+|||||
 
 ## 人工智能系统教材
 
@@ -105,6 +106,29 @@
 <div style="text-align: center;">
 <img src="imgs/Book.jpg" alt="深度学习系统设计:理论与实践" height="300"/>
 </div>
+
+## 技术栈
+
+本课程涵盖以下现代 AI 系统技术栈：
+
+| 类别 | 工具/框架 |
+|------|----------|
+| 深度学习框架 | PyTorch 2.x, JAX |
+| 分布式训练 | DeepSpeed, FSDP, Megatron-LM |
+| LLM 推理 | vLLM, SGLang, TensorRT-LLM |
+| 模型压缩 | GPTQ, AWQ, llama.cpp |
+| 编译优化 | TVM, Triton, torch.compile |
+| 集群管理 | Kubernetes, Ray, OpenPAI |
+| MLOps | MLflow, Weights & Biases |
+
+## 环境要求
+
+- **操作系统**: Ubuntu 22.04/24.04 LTS
+- **Python**: 3.11+
+- **PyTorch**: 2.4+
+- **CUDA**: 12.4+ (GPU 实验)
+
+详细环境配置请参考 [Labs/Prerequisites.md](./Labs/Prerequisites.md)
 
 
 ## 附录

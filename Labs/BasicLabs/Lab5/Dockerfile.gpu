@@ -19,32 +19,50 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE
-    
-# 继承自哪个基础镜像
-FROM nvidia/cuda:10.1-cudnn7-devel
 
-# 修复网络问题
-# RUN apt-get update && apt-get install -y --no-install-recommends curl
-# RUN curl -fsSL https://mirrors.aliyun.com/nvidia-cuda/ubuntu1804/x86_64/7fa2af80.pub | apt-key add - 
-# RUN echo "deb https://mirrors.aliyun.com/nvidia-cuda/ubuntu1804/x86_64/ ./" > /etc/apt/sources.list.d/cuda.list
+# Base image: CUDA 12.4 with cuDNN 9 on Ubuntu 22.04
+FROM nvidia/cuda:12.4.0-cudnn-devel-ubuntu22.04
 
-# 创建镜像中的文件夹，用于存储新的代码或文件
+# Set environment variables
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Create working directory
 RUN mkdir -p /src/app
-
-# WORKDIR指令设置Dockerfile中的任何RUN，CMD，ENTRPOINT，COPY和ADD指令的工作目录
 WORKDIR /src/app
 
-# 拷贝本地文件到Docker镜像中相应目录
-COPY pytorch_mnist_basic.py /src/app
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    wget \
+    curl \
+    git \
+    build-essential \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
-# 需要安装的依赖 
+# Install uv (fast Python package manager)
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH="/root/.local/bin:$PATH"
 
-RUN apt-get update && apt-get install wget -y
-RUN wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh -O miniconda.sh
-RUN bash miniconda.sh -b -p /opt/conda
-ENV PATH /opt/conda/bin:$PATH
+# Create virtual environment with Python 3.11
+RUN uv venv --python 3.11 /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+ENV VIRTUAL_ENV="/opt/venv"
 
-RUN conda install pytorch torchvision cudatoolkit=10.1 -c pytorch
+# Install PyTorch with CUDA 12.4 support
+RUN uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
 
-# 容器启动命令
-CMD [ "python", "pytorch_mnist_basic.py" ]
+# Install additional dependencies
+RUN uv pip install \
+    tensorboard \
+    matplotlib \
+    numpy \
+    pandas \
+    scikit-learn
+
+# Copy application code
+COPY pytorch_mnist_basic.py /src/app/
+
+# Default command
+CMD ["python", "pytorch_mnist_basic.py"]
